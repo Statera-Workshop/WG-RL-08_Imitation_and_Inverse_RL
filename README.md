@@ -1,6 +1,6 @@
 # WG-RL-08 Imitation_and_Inverse_RL
 
-> Reinforcement-learning working group (Statera-Workshop) · Book:  · Environments: MountainCar, MountainCarContinuous
+> Reinforcement-learning working group (Statera-Workshop) · Book:  · Environments: FrozenLake, MountainCar, MountainCarContinuous
 
 Behavioral cloning, DAgger, inverse RL, adversarial imitation and learning from demonstrations.
 
@@ -10,26 +10,26 @@ Model information in this README is generated from the working-group model list 
 
 | ID | Algorithm | Parent → change | Code (one file per environment) | Status | WikiDocs | Book |
 |---|---|---|---|---|---|---|
-| H01 | Behavioral Cloning | - → supervised learning on expert (s, a) | planned: FrozenLake, MountainCarCont | Planned | H-03, H-11 | V30 06_01 |
+| H01 | Behavioral Cloning | - → supervised learning on expert (s, a) | [FrozenLake](FrozenLake/H01_BC.py)<br>[MountainCarContinuous](MountainCarContinuous/H01_BC.py) | Done | H-03, H-11 | V30 06_01 |
 | H02 | BC with Q-filter (DDPG) | F09 → demo memory + λ_PG·PG + λ_BC·BC(Q-filter) | [MountainCarContinuous](MountainCarContinuous/H02_BC_Q_filter.py) | Done | H-03.52.1, F(Gym)-06 | V30 06_06 |
-| H03 | BC with TD3 | H02 (F10) → TD3 + behavior-cloning term | planned: MountainCarCont | Planned | H-03.53.2 | V30 06_06 |
-| H04 | DAgger | H01 → expert labels on states visited by the learner | planned: FrozenLake, MountainCarCont | Planned | H-06, H-12 | V30 06_02 |
-| H05 | MaxEnt IRL | - → maximum-entropy reward inference | planned: FrozenLake | Planned | H-05, H-13 | V30 06_03 |
-| H06 | MCE IRL | H05 → maximum causal entropy | planned: FrozenLake | Planned | H-14 | V30 06_03 |
-| H07 | Relative-Entropy IRL | H05 → model-free, relative to a baseline policy | planned: FrozenLake | Planned | H-15 | V30 06_03 |
-| H08 | GAIL | H01 → adversarial imitation, discriminator as reward | planned: FrozenLake, MountainCarCont | Planned | H-07, H-16 | V30 06_04 |
-| H09 | AIRL | H08 → disentangled reward discriminator | planned: MountainCarCont | Planned | H-17 | V30 06_04 |
+| H03 | BC with TD3 | H02 (F10) → TD3 + behavior-cloning term | [MountainCarContinuous](MountainCarContinuous/H03_BC_TD3.py) | Done | H-03.53.2 | V30 06_06 |
+| H04 | DAgger | H01 → expert labels on states visited by the learner | [FrozenLake](FrozenLake/H04_DAgger.py)<br>[MountainCarContinuous](MountainCarContinuous/H04_DAgger.py) | Done | H-06, H-12 | V30 06_02 |
+| H05 | MaxEnt IRL | - → maximum-entropy reward inference | [FrozenLake](FrozenLake/H05_MaxEnt_IRL.py) | Done | H-05, H-13 | V30 06_03 |
+| H06 | MCE IRL | H05 → maximum causal entropy | [FrozenLake](FrozenLake/H06_MCE_IRL.py) | Done | H-14 | V30 06_03 |
+| H07 | Relative-Entropy IRL | H05 → model-free, relative to a baseline policy | [FrozenLake](FrozenLake/H07_RelEnt_IRL.py) | Done | H-15 | V30 06_03 |
+| H08 | GAIL | H01 → adversarial imitation, discriminator as reward | [MountainCarContinuous](MountainCarContinuous/H08_GAIL.py) | Done | H-07, H-16 | V30 06_04 |
+| H09 | AIRL | H08 → disentangled reward discriminator | [MountainCarContinuous](MountainCarContinuous/H09_AIRL.py) | Done | H-17 | V30 06_04 |
 | H10 | EAIRL | H09 → AIRL with empowerment regularization | planned: MountainCarCont | Planned | H-18 | V30 06_04 |
-| H11 | VAIL | H08 → variational information bottleneck in the discriminator | planned: MountainCarCont | Planned | H-19 | V30 06_04 |
-| H12 | VAIRL | H09 → AIRL + variational bottleneck | planned: MountainCarCont | Planned | H-20 | V30 06_04 |
-| H13 | SQIL | E04 / F12 → soft Q-learning with reward 1 for demonstrations | planned: MountainCar, MountainCarCont | Planned | H-21 | V30 06_04 |
+| H11 | VAIL | H08 → variational information bottleneck in the discriminator | [MountainCarContinuous](MountainCarContinuous/H11_VAIL.py) | Done | H-19 | V30 06_04 |
+| H12 | VAIRL | H09 → AIRL + variational bottleneck | [MountainCarContinuous](MountainCarContinuous/H12_VAIRL.py) | Done | H-20 | V30 06_04 |
+| H13 | SQIL | E04 / F12 → soft Q-learning with reward 1 for demonstrations | [MountainCar](MountainCar/H13_SQIL.py) | Done | H-21 | V30 06_04 |
 | H14 | DDPGfD | F15 → permanent demonstrations + pretraining + L2 + λ3 priorities | [MountainCarContinuous](MountainCarContinuous/H14_DDPGfD.py) | Done | H-04.55.2, H-23, F(Gym)-07 | V30 06_06 |
 | H15 | TD3fD | F10 → TD3 + demonstration components | [MountainCarContinuous](MountainCarContinuous/H15_TD3fD.py) | Done | H-24 | V30 06_06 |
 | H16 | DQfD | E15 → demonstrations + pretraining + margin loss + L2 | [MountainCar](MountainCar/H16_DQN_fD.py) | Done | H-25 | V30 06_06 |
 | H17 | Rainbow from Demonstrations | E14 → Rainbow + demonstration components | [MountainCar](MountainCar/H17_Rainbow_fD.py) | Done | H-26 | V30 06_06 |
 | H18 | Goal-Conditioned Imitation | H01 → goal input + hindsight relabeling | planned: FrozenLake | Planned | H-08 | V30 06_05 |
 
-5 of 18 models have code.
+16 of 18 models have code.
 
 ## Results (report seeds 10-14)
 
@@ -65,6 +65,24 @@ Each run writes `runs/<Algorithm>_<Environment>/seed<k>/` (`summary.json`, a CSV
 
 One indentation level = 4 spaces; ◀ marks a line changed relative to the parent algorithm.
 
+### H01 Behavioral Cloning
+
+Parent: - · Change: supervised learning on expert (s, a)
+
+```text
+Input  : policy π_θ (Categorical for discrete actions, deterministic tanh output for continuous actions)
+Parameters : expert episodes N_E, epochs E, minibatch size |B|, learning rate α
+Expert π*: FrozenLake → optimal policy from value iteration;  MountainCarContinuous → velocity rule (push in the direction of the velocity)
+D ← {(s, a*)} from N_E expert episodes
+for epoch = 1, E do
+    for each minibatch B ⊂ D do
+        L ← cross-entropy(π_θ(· | s), a*)  (discrete)   or   ‖π_θ(s) − a*‖²  (continuous)
+        θ ← θ − α ∇_θ L
+    end for
+end for
+Run π_θ for 100 episodes; the judgment uses their mean return
+```
+
 ### H02 BC with Q-filter (DDPG)
 
 Parent: F09 · Change: demo memory + λ_PG·PG + λ_BC·BC(Q-filter)
@@ -98,6 +116,247 @@ for episode = 1, M do
                     L_PG = − (1/|B|) Σ Q(s, μ(s; θ); φ)
                     L_BC = (1/N_f) Σ ‖μ(s_D; θ) − a_D‖² · 1[Q(s_D, a_D; φ) > Q(s_D, μ(s_D; θ); φ)]   (Q-filter, N_f = kept samples)
                 φ_targ ← τ φ + (1 − τ) φ_targ,   θ_targ ← τ θ + (1 − τ) θ_targ   (soft target update)
+            end for
+        end if
+    end for
+end for
+```
+
+### H03 BC with TD3
+
+Parent: H02 (F10) · Change: TD3 + behavior-cloning term
+
+```text
+Input  : actor μ(s; θ), critics Q_1(s, a; φ_1), Q_2(s, a; φ_2)   ◀
+Target : μ(s; θ_targ), Q_i(s, a; φ_targ,i),  θ_targ ← θ,  φ_targ,i ← φ_i   ◀
+Parameters : TD3 parameters + BC weight α_BC, demo batch size |B_D|   ◀
+Initialize replay memory D to capacity N
+Initialize the demo memory D_demo with expert demonstrations   ◀
+total_step ← 0,  initial_random_steps ← S
+trial_step ← T
+Exploration noise ε ~ N(0, σ_explore)   (Gaussian)   ◀
+for episode = 1, M do
+    done ← False
+    Reset the environment and observe s_1   (seed only at the first episode)
+    for t = 1, T do   (or while not done)
+        if total_step < S then a random action, else a_t ← clip(μ(s_t; θ) + ε, a_low, a_high)   ◀
+        Execute a_t in the environment
+        Observe r_t, s' and d_t   (d_t = 1 only if s' is terminal)
+        Store (s_t, a_t, r_t, s', d_t) in D
+        s ← s'
+        if |D| ≥ |B| and total_step > S then
+            for j = 1, (number of updates) do
+                Sample a random minibatch B = {(s, a, r, s', d)} from D
+                Sample a demo minibatch B_D = {(s_D, a_D)} from D_demo   ◀
+                ã ← clip(μ(s'; θ_targ) + clip(ε, −c, c), a_low, a_high),   y ← r + γ (1 − d) min_i Q_i(s', ã; φ_targ,i)   ◀
+                Reset gradients dθ, dφ_1, dφ_2 ← 0   ◀
+                Update both critics on (1/|B|) Σ (Q_i(s, a; φ_i) − y)²,  i = 1, 2   ◀
+                if total_step mod d = 0 then   ◀
+                    Update the actor on − λ mean Q_1(s, μ(s; θ)) + mean ‖μ(s_D; θ) − a_D‖²,   λ = α_BC / mean |Q_1(s, μ(s))|   ◀
+                    φ_targ,i ← τ φ_i + (1 − τ) φ_targ,i,   θ_targ ← τ θ + (1 − τ) θ_targ   ◀
+                end if   ◀
+            end for
+        end if
+    end for
+end for
+```
+
+### H04 DAgger
+
+Parent: H01 · Change: expert labels on states visited by the learner
+
+```text
+Input  : policy π_θ (same as behavioral cloning)
+Parameters : expert episodes N_E, iterations I, episodes per iteration K, mixing β_i = p^i, epochs E, |B|, α   ◀
+Expert π*: FrozenLake → optimal policy from value iteration;  MountainCarContinuous → velocity rule (push in the direction of the velocity)
+D ← {(s, a*)} from N_E expert episodes
+for i = 1, I do   ◀
+    Train π_θ on D for E epochs (same loss as behavioral cloning)   ◀
+    Run π_i = β_i π* + (1 − β_i) π_θ for K episodes and record the visited states   ◀
+    Label every visited state with the expert action a* = π*(s);  D ← D ∪ {(s, a*)}   ◀
+end for   ◀
+Run π_θ for 100 episodes; the judgment uses their mean return
+```
+
+### H05 MaxEnt IRL
+
+Parent: - · Change: maximum-entropy reward inference
+
+```text
+Input  : MDP model p (FrozenLake env.unwrapped.P), one-hot state features f(s), expert demonstrations D_E
+Parameters : horizon T, learning rate η, iterations K
+μ_E ← mean state-visitation counts of D_E;  θ ← 0,  r_θ(s) = θᵀ f(s)
+for k = 1, K do
+    Backward pass (log domain): Q_t(s, a) = r_θ(s) + log Σ_{s'} p(s' | s, a) Z_{t+1}(s'),  Z_t(s) = Σ_a exp Q_t(s, a),  π_t(a | s) = exp Q_t(s, a) / Z_t(s)
+    Forward pass: D_0 = start distribution,  D_{t+1}(s') = Σ_{s, a} D_t(s) π_t(a | s) p(s' | s, a),   μ_θ = Σ_t D_t
+    θ ← θ + η (μ_E − μ_θ)
+end for
+Policy ← greedy value iteration on r_θ;  run it for 100 episodes (judgment)
+```
+
+### H06 MCE IRL
+
+Parent: H05 · Change: maximum causal entropy
+
+```text
+Input  : MDP model p (FrozenLake env.unwrapped.P), one-hot state features f(s), expert demonstrations D_E
+Parameters : discount γ, learning rate η, iterations K   ◀
+μ_E ← discounted state visitation of D_E;  θ ← 0,  r_θ(s) = θᵀ f(s)   ◀
+for k = 1, K do
+    Soft value iteration: Q(s, a) = r_θ(s) + γ Σ_{s'} p(s' | s, a) V(s'),  V(s) = log Σ_a exp Q(s, a),  π(a | s) = exp(Q(s, a) − V(s))   ◀
+    Discounted visitation under π: μ_θ = Σ_t γ^t D_t,  D_{t+1}(s') = Σ_{s, a} D_t(s) π(a | s) p(s' | s, a)   ◀
+    θ ← θ + η (μ_E − μ_θ)
+end for
+Policy ← greedy value iteration on r_θ;  run it for 100 episodes (judgment)
+```
+
+### H07 Relative-Entropy IRL
+
+Parent: H05 · Change: model-free, relative to a baseline policy
+
+```text
+Input  : one-hot state features f(s), expert demonstrations D_E, trajectories of a baseline policy (no model needed for learning)   ◀
+Parameters : number of baseline trajectories N, learning rate η, L1 weight λ, iterations K   ◀
+f_E ← mean feature counts of D_E;  sample N trajectories τ_i with the uniform random policy;  θ ← 0   ◀
+for k = 1, K do
+    w_i ∝ exp(θᵀ f(τ_i))   (importance weights; the uniform baseline policy cancels)   ◀
+    f̂_θ ← Σ_i w_i f(τ_i)   ◀
+    θ ← θ + η (f_E − f̂_θ − λ sign(θ))   ◀
+end for
+Policy ← greedy value iteration on r_θ;  run it for 100 episodes (judgment)
+```
+
+### H08 GAIL
+
+Parent: H01 · Change: adversarial imitation, discriminator as reward
+
+```text
+Input  : actor π(a | s; θ), critic V(s; φ)
+Parameters : PPO parameters + discriminator learning rate, discriminator steps K_D   ◀
+D_E ← expert demonstrations (velocity rule)   ◀
+Initialize the rollout storage (s, a, r, s', d)
+total_step ← 0
+while total_step < num_steps do
+    for t = 1, L do   (collect a rollout; reset the environment whenever an episode ends)
+        Sample a_t ~ π(· | s_t; θ)
+        Execute a_t, observe r_t, s_{t+1}, d_t and store them
+        if the episode ended then reset the environment
+    end for
+    Update the discriminator D(s, a) for K_D steps: maximize mean_{D_E} log D + mean_{rollout} log(1 − D)   ◀
+    r_t ← −log(1 − D(s_t, a_t));  then GAE: Â_t, R̂_t;  π_old ← π_θ   ◀
+    for epoch = 1, K do, for each random minibatch B of the rollout
+        Update the actor on − mean[min(r_t Â_t, clip(r_t, 1 − ε, 1 + ε) Â_t)] − β_H mean[H],  r_t = π_θ(a_t | s_t) / π_old(a_t | s_t)
+        Update the critic on mean (R̂_t − V(s_t; φ))²
+    end for;  clear the rollout storage
+end while
+```
+
+### H09 AIRL
+
+Parent: H08 · Change: disentangled reward discriminator
+
+```text
+Input  : actor π(a | s; θ), critic V(s; φ)
+Parameters : PPO parameters + discriminator learning rate, discriminator steps K_D   ◀
+D_E ← expert demonstrations (velocity rule)   ◀
+Initialize the rollout storage (s, a, r, s', d)
+total_step ← 0
+while total_step < num_steps do
+    for t = 1, L do   (collect a rollout; reset the environment whenever an episode ends)
+        Sample a_t ~ π(· | s_t; θ)
+        Execute a_t, observe r_t, s_{t+1}, d_t and store them
+        if the episode ended then reset the environment
+    end for
+    Update the discriminator for K_D steps (same objective) with D = exp(f) / (exp(f) + π(a | s)),   ◀
+        f(s, a, s') = g(s) + γ h(s') − h(s)
+    r_t ← f(s_t, a_t, s_{t+1}) − log π(a_t | s_t);  then GAE: Â_t, R̂_t;  π_old ← π_θ   ◀
+    for epoch = 1, K do, for each random minibatch B of the rollout
+        Update the actor on − mean[min(r_t Â_t, clip(r_t, 1 − ε, 1 + ε) Â_t)] − β_H mean[H],  r_t = π_θ(a_t | s_t) / π_old(a_t | s_t)
+        Update the critic on mean (R̂_t − V(s_t; φ))²
+    end for;  clear the rollout storage
+end while
+```
+
+### H11 VAIL
+
+Parent: H08 · Change: variational information bottleneck in the discriminator
+
+```text
+Input  : actor π(a | s; θ), critic V(s; φ)
+Parameters : PPO parameters + discriminator learning rate, discriminator steps K_D, bottleneck I_c, dual step α_β   ◀
+D_E ← expert demonstrations (velocity rule)   ◀
+Initialize the rollout storage (s, a, r, s', d)
+total_step ← 0
+while total_step < num_steps do
+    for t = 1, L do   (collect a rollout; reset the environment whenever an episode ends)
+        Sample a_t ~ π(· | s_t; θ)
+        Execute a_t, observe r_t, s_{t+1}, d_t and store them
+        if the episode ended then reset the environment
+    end for
+    Update encoder E(z | s, a) and D(z) for K_D steps: minimize BCE + β (mean KL(E(z | s, a) ‖ N(0, I)) − I_c),   ◀
+        then β ← max(0, β + α_β (KL − I_c))   (variational information bottleneck)
+    r_t ← −log(1 − D(μ_E(s_t, a_t)));  then GAE: Â_t, R̂_t;  π_old ← π_θ   ◀
+    for epoch = 1, K do, for each random minibatch B of the rollout
+        Update the actor on − mean[min(r_t Â_t, clip(r_t, 1 − ε, 1 + ε) Â_t)] − β_H mean[H],  r_t = π_θ(a_t | s_t) / π_old(a_t | s_t)
+        Update the critic on mean (R̂_t − V(s_t; φ))²
+    end for;  clear the rollout storage
+end while
+```
+
+### H12 VAIRL
+
+Parent: H09 · Change: AIRL + variational bottleneck
+
+```text
+Input  : actor π(a | s; θ), critic V(s; φ)
+Parameters : PPO parameters + discriminator learning rate, discriminator steps K_D, bottleneck I_c, dual step α_β   ◀
+D_E ← expert demonstrations (velocity rule)   ◀
+Initialize the rollout storage (s, a, r, s', d)
+total_step ← 0
+while total_step < num_steps do
+    for t = 1, L do   (collect a rollout; reset the environment whenever an episode ends)
+        Sample a_t ~ π(· | s_t; θ)
+        Execute a_t, observe r_t, s_{t+1}, d_t and store them
+        if the episode ended then reset the environment
+    end for
+    Update the AIRL discriminator with g(s) computed from a stochastic encoder z ~ E(z | s) for K_D steps:   ◀
+        minimize BCE + β (mean KL(E(z | s) ‖ N(0, I)) − I_c),  β ← max(0, β + α_β (KL − I_c))
+    r_t ← f(s_t, a_t, s_{t+1}) − log π(a_t | s_t);  then GAE: Â_t, R̂_t;  π_old ← π_θ   ◀
+    for epoch = 1, K do, for each random minibatch B of the rollout
+        Update the actor on − mean[min(r_t Â_t, clip(r_t, 1 − ε, 1 + ε) Â_t)] − β_H mean[H],  r_t = π_θ(a_t | s_t) / π_old(a_t | s_t)
+        Update the critic on mean (R̂_t − V(s_t; φ))²
+    end for;  clear the rollout storage
+end while
+```
+
+### H13 SQIL
+
+Parent: E04 / F12 · Change: soft Q-learning with reward 1 for demonstrations
+
+```text
+Input  : soft Q-network Q(s, a; θ);  policy π(a | s) ∝ exp(Q(s, a) / α)   ◀
+Target : Q(s, a; θ_targ),  θ_targ ← θ
+Parameters : temperature α, γ, batch |B| (half demonstrations, half agent), learning rate   ◀
+Initialize D_demo with expert transitions (reward set to 1) and an empty agent buffer D_agent   ◀
+total_step ← 0,  policy_update_freq ← C
+trial_step ← T
+for episode = 1, M do
+    done ← False
+    Reset the environment and observe s_1   (seed only at the first episode)
+    for t = 1, T do   (or while not done)
+        Sample a_t ~ softmax(Q(s_t, ·; θ) / α)   ◀
+        Execute a_t in the environment
+        Observe r_t, s_{t+1} and d_t   (d_t = 1 only if s_{t+1} is terminal; time-limit truncation is not terminal)
+        Store (s_t, a_t, 0, s_{t+1}, d_t) in D_agent   (the environment reward is replaced by 0)   ◀
+        s_t ← s_{t+1}
+        if it is time to update then
+            for j = 1, (number of updates) do
+                Sample |B|/2 transitions from D_demo and |B|/2 from D_agent   ◀
+                y ← r + γ (1 − d) α log Σ_a' exp(Q(s', a'; θ_targ) / α)   ◀
+                Reset gradient dθ ← 0
+                Take a gradient descent step on (y − Q(s, a; θ))²
+                if total_step mod C = 0 then
+                    θ_targ ← θ   (hard target update)
             end for
         end if
     end for
