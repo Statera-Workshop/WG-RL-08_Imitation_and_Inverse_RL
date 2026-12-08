@@ -35,11 +35,24 @@ Model information in this README is generated from the working-group model list 
 
 | Run | Seeds | Solved | Mean solved episode | Final 100-episode mean | Other metrics (mean) |
 |---|---|---|---|---|---|
+| AIRL_MountainCarContinuous | 5 | 0/5 | - | -79.049 | - |
+| BC_FrozenLake | 5 | 5/5 | 99 | 1.000 | - |
+| BC_MountainCarContinuous | 5 | 5/5 | 99 | 92.249 | - |
 | BC_Q_filter_MountainCarContinuous | 5 | 5/5 | 99 | 92.498 | - |
+| BC_TD3_MountainCarContinuous | 5 | 5/5 | 99 | 91.697 | - |
+| DAgger_FrozenLake | 5 | 5/5 | 99 | 1.000 | - |
+| DAgger_MountainCarContinuous | 5 | 5/5 | 99 | 92.078 | - |
 | DDPGfD_MountainCarContinuous | 5 | 5/5 | 101 | 93.020 | - |
 | DQN_fD_MountainCar | 5 | 0/5 | - | -126.450 | - |
+| GAIL_MountainCarContinuous | 5 | 0/5 | - | -70.725 | - |
+| MCE_IRL_FrozenLake | 5 | 5/5 | 99 | 1.000 | - |
+| MaxEnt_IRL_FrozenLake | 5 | 5/5 | 99 | 1.000 | - |
 | Rainbow_fD_MountainCar | 5 | 5/5 | 541 | -115.682 | - |
+| RelEnt_IRL_FrozenLake | 5 | 5/5 | 99 | 1.000 | - |
+| SQIL_MountainCar | 5 | 0/5 | - | -196.334 | - |
 | TD3fD_MountainCarContinuous | 5 | 5/5 | 107 | 42.677 | - |
+| VAIL_MountainCarContinuous | 5 | 0/5 | - | -83.562 | - |
+| VAIRL_MountainCarContinuous | 5 | 0/5 | - | -83.099 | - |
 
 Source: results/summary.csv; curves: results/curves/
 
@@ -191,7 +204,7 @@ for k = 1, K do
     Forward pass: D_0 = start distribution,  D_{t+1}(s') = Σ_{s, a} D_t(s) π_t(a | s) p(s' | s, a),   μ_θ = Σ_t D_t
     θ ← θ + η (μ_E − μ_θ)
 end for
-Policy ← greedy value iteration on r_θ;  run it for 100 episodes (judgment)
+Policy ← greedy value iteration on r_θ − max_{non-terminal s} r_θ(s) (reward is identified up to a constant);  run it for 100 episodes
 ```
 
 ### H06 MCE IRL
@@ -207,7 +220,7 @@ for k = 1, K do
     Discounted visitation under π: μ_θ = Σ_t γ^t D_t,  D_{t+1}(s') = Σ_{s, a} D_t(s) π(a | s) p(s' | s, a)   ◀
     θ ← θ + η (μ_E − μ_θ)
 end for
-Policy ← greedy value iteration on r_θ;  run it for 100 episodes (judgment)
+Policy ← greedy value iteration on r_θ − max_{non-terminal s} r_θ(s) (reward is identified up to a constant);  run it for 100 episodes
 ```
 
 ### H07 Relative-Entropy IRL
@@ -223,7 +236,7 @@ for k = 1, K do
     f̂_θ ← Σ_i w_i f(τ_i)   ◀
     θ ← θ + η (f_E − f̂_θ − λ sign(θ))   ◀
 end for
-Policy ← greedy value iteration on r_θ;  run it for 100 episodes (judgment)
+Policy ← greedy value iteration on r_θ − max_{non-terminal s} r_θ(s) (reward is identified up to a constant);  run it for 100 episodes
 ```
 
 ### H08 GAIL

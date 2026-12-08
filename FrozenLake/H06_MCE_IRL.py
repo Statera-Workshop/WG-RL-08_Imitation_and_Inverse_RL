@@ -20,7 +20,7 @@ for k = 1, K do
     Discounted visitation under π: μ_θ = Σ_t γ^t D_t,  D_{t+1}(s') = Σ_{s, a} D_t(s) π(a | s) p(s' | s, a)   ◀
     θ ← θ + η (μ_E − μ_θ)
 end for
-Policy ← greedy value iteration on r_θ;  run it for 100 episodes (judgment)
+Policy ← greedy value iteration on r_θ − max_{non-terminal s} r_θ(s) (reward is identified up to a constant);  run it for 100 episodes
 """
 
 import argparse
@@ -228,8 +228,10 @@ def train(seed, budget, out_dir, name):
             D = arrive * (1 - terminal)
         # [PC] θ ← θ + η (μ_E − μ_θ)
         theta += eta * (mu_E - mu)
-    # [PC] Policy ← greedy value iteration on r_θ;  run it for 100 episodes (judgment)
-    policy = greedy_policy(feat @ theta)
+    # [PC] Policy ← greedy value iteration on r_θ − max_{non-terminal s} r_θ(s) (reward is identified up to a constant);  run it for 100 episodes
+    r_learned = feat @ theta
+    r_plan = r_learned - r_learned[terminal == 0].max()   # 보상은 상수 차이까지만 정해짐: 비종료 상태 ≤ 0 (제자리 반복 이득 제거)
+    policy = greedy_policy(r_plan)
     total = 0
     for i in range(cfg["eval_runs"]):
         arrived, terminated, r = rollout(lambda s: int(policy[s]), seed + 10_000 + i)
